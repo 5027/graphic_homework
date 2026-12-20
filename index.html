@@ -1,0 +1,44 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bezier Studio · 旋转曲面编辑器</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">B<span>³</span></div>
+    <div><p class="eyebrow">INTERACTIVE COMPUTER GRAPHICS · CHAPTER 11</p><h1>Bezier Studio <span>旋转曲面编辑器</span></h1></div>
+    <div class="top-badge">课程项目 · 选题 6</div>
+  </header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">CURVES → SURFACES</p><h2>从控制点，到一件器物</h2><p>拖动左侧控制点编辑母线，右侧实时生成绕竖直轴旋转的三维曲面。</p></div><div class="status"><i></i> 实时预览</div></section>
+    <section class="workspace">
+      <article class="panel editor-panel">
+        <div class="panel-heading"><div><span class="step">01</span><h3>曲线设计</h3></div><span class="hint">拖动控制点 · 点击曲线附近选点</span></div>
+        <div class="canvas-wrap curve-wrap"><canvas id="curveCanvas" aria-label="Bézier 曲线编辑器"></canvas><div class="canvas-label">PROFILE / 母线轮廓</div></div>
+        <div class="control-row">
+          <button id="addPoint" class="button secondary">＋ 添加控制点</button>
+          <button id="deletePoint" class="button quiet">删除选中</button>
+          <label class="sample-control">细分 <input id="segments" type="range" min="12" max="100" value="48"><output id="segmentsValue">48</output></label>
+        </div>
+        <div class="method-card"><div><span class="mini-label">Bézier 求值方式</span><strong id="methodTitle">Bernstein 多项式</strong></div><div class="switcher"><button data-method="bernstein" class="active">Bernstein</button><button data-method="casteljau">de Casteljau</button></div></div><div class="optional-row"><span>选做曲线基函数</span><button id="catmullToggle" class="button quiet">切换 Catmull–Rom：关</button></div>
+        <p class="method-note" id="methodNote">使用 Bernstein 基函数直接计算曲线上每个参数点，适合高效批量求值。</p>
+      </article>
+      <article class="panel scene-panel">
+        <div class="panel-heading"><div><span class="step">02</span><h3>旋转曲面</h3></div><span class="hint">拖动旋转 · 滚轮缩放</span></div>
+        <div class="canvas-wrap scene-wrap"><canvas id="glCanvas" aria-label="实时三维旋转曲面"></canvas><div class="canvas-label">SURFACE / 3D PREVIEW</div><div class="scene-tools"><button id="resetView" title="重置视角">重置视角</button><button id="wireToggle" title="切换网格线">线框：关</button></div></div>
+        <div class="scene-footer"><div class="material-dot"></div><div><strong>釉面陶瓷</strong><span>Phong 光照 · 可旋转观察</span></div><div class="mesh-info"><b id="vertexCount">—</b><span>顶点</span></div></div>
+      </article>
+    </section>
+    <section class="bottom-grid">
+      <article class="info-card"><span class="info-icon">◌</span><div><h3>分段拼接与连续性</h3><p>曲线由多个三次 Bézier 段组成，相邻段共享端点，保证 <b>C0 位置连续</b>。镜像相邻控制柄可进一步让切线方向一致，达到 <b>C1 连续</b>。</p></div><span class="tag">C0 / C1</span></article>
+      <article class="info-card"><span class="info-icon">↻</span><div><h3>旋转曲面原理</h3><p>将母线点 <b>(r, y)</b> 绕 y 轴旋转：<b>P(θ) = (r cosθ, y, r sinθ)</b>。网格法线用于逐顶点 Phong 光照。</p></div><span class="tag">SURFACE OF REVOLUTION</span></article>
+    </section>
+    <footer>BEZIER STUDIO <span>·</span> WebGL 2.0 + JavaScript <span>·</span> 参数曲线与曲面</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
+
